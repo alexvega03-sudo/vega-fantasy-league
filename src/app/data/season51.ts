@@ -73,12 +73,12 @@ export const contestants: {
   { id: 's51-toka-jelly', name: 'Jelly', tribe: 'Toka', isEliminated: false },
   { id: 's51-toka-jenna', name: 'Jenna', tribe: 'Toka', isEliminated: true },
   { id: 's51-toka-lewis', name: 'Lewis', tribe: 'Toka', isEliminated: true },
-  { id: 's51-toka-maggie', name: 'Maggie', tribe: 'Toka', isEliminated: false },
+  { id: 's51-toka-maggie', name: 'Maggie', tribe: 'Toka', isEliminated: true },
   { id: 's51-toka-mike', name: 'Mike', tribe: 'Toka', isEliminated: false },
   { id: 's51-toka-patt', name: 'Patt', tribe: 'Toka', isEliminated: true },
   { id: 's51-savu-alexis', name: 'Alexis', tribe: 'Savu', isEliminated: true },
   { id: 's51-savu-ana', name: 'Ana', tribe: 'Savu', isEliminated: true },
-  { id: 's51-savu-carter', name: 'Carter', tribe: 'Savu', isEliminated: false },
+  { id: 's51-savu-carter', name: 'Carter', tribe: 'Savu', isEliminated: true },
   { id: 's51-savu-cristian', name: 'Cristian', tribe: 'Savu', isEliminated: false },
   { id: 's51-savu-eric', name: 'Eric', tribe: 'Savu', isEliminated: false },
   { id: 's51-savu-kristin', name: 'Kristin', tribe: 'Savu', isEliminated: true },
@@ -214,6 +214,15 @@ export const weeklyScores: {
   { weekNumber: 9, contestantId: 's51-toka-maggie', points: 3 },
   { weekNumber: 9, contestantId: 's51-toka-mike', points: 8 },
   { weekNumber: 9, contestantId: 's51-savu-sharonda', points: 3 },
+  { weekNumber: 10, contestantId: 's51-toka-an', points: 8 },
+  { weekNumber: 10, contestantId: 's51-savu-carter', points: 20 },
+  { weekNumber: 10, contestantId: 's51-savu-cristian', points: 23 },
+  { weekNumber: 10, contestantId: 's51-toka-devin', points: 3 },
+  { weekNumber: 10, contestantId: 's51-savu-eric', points: 3 },
+  { weekNumber: 10, contestantId: 's51-toka-jelly', points: 3 },
+  { weekNumber: 10, contestantId: 's51-toka-maggie', points: 15 },
+  { weekNumber: 10, contestantId: 's51-toka-mike', points: 28 },
+  { weekNumber: 10, contestantId: 's51-savu-sharonda', points: 8 },
 ];
 
 export const draftPicks: Record<string, { contestantId: string; pickWeek: number }[]> = {
@@ -325,4 +334,4 @@ export const postMergePicks: Record<string, string | null> = {
   's51-player-marcella': 's51-toka-maggie', // Marcella — Maggie, counts from Week 8
 };
 
-export const currentWeek = 9;
+export const currentWeek = 10;
