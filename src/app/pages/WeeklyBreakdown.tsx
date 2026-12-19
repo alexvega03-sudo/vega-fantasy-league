@@ -16,6 +16,7 @@ const EPISODE_BREAKDOWNS: Record<string, Record<number, string>> = {
     10: 'https://assets.globaltv.com/wp-content/uploads/2026/11/26134128/survivor-51-episode-10-points.jpg',
     11: 'https://assets.globaltv.com/wp-content/uploads/2026/12/03144243/survivor-51-episode-11-points.jpg',
     12: 'https://assets.globaltv.com/wp-content/uploads/2026/12/10150241/survivor-51-episode-12-points.jpg',
+    13: 'https://assets.globaltv.com/wp-content/uploads/2026/12/17142111/survivor-51-episode-13-points.jpg',
   },
 };
 

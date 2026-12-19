@@ -1,7 +1,6 @@
-// Active Season 51 league data.
-// Each week, add contestant weekly points here and mark who was eliminated.
+// Archived Season 51 league data. Read-only — Week 13 was the final week, do not add new weekly scores here.
 // Eliminated contestants keep points for their elimination week, then score 0 after that.
-// After the merge, fill postMergePicks with one extra contestant per player (counts from Week 8).
+// postMergePicks hold one extra contestant per player (counts from Week 8).
 
 export const familyMembers = [
   {
@@ -74,7 +73,7 @@ export const contestants: {
   { id: 's51-toka-jenna', name: 'Jenna', tribe: 'Toka', isEliminated: true },
   { id: 's51-toka-lewis', name: 'Lewis', tribe: 'Toka', isEliminated: true },
   { id: 's51-toka-maggie', name: 'Maggie', tribe: 'Toka', isEliminated: true },
-  { id: 's51-toka-mike', name: 'Mike', tribe: 'Toka', isEliminated: false },
+  { id: 's51-toka-mike', name: 'Mike', tribe: 'Toka', isEliminated: true },
   { id: 's51-toka-patt', name: 'Patt', tribe: 'Toka', isEliminated: true },
   { id: 's51-savu-alexis', name: 'Alexis', tribe: 'Savu', isEliminated: true },
   { id: 's51-savu-ana', name: 'Ana', tribe: 'Savu', isEliminated: true },
@@ -236,6 +235,11 @@ export const weeklyScores: {
   { weekNumber: 12, contestantId: 's51-toka-jelly', points: 18 },
   { weekNumber: 12, contestantId: 's51-toka-mike', points: 28 },
   { weekNumber: 12, contestantId: 's51-savu-sharonda', points: 13 },
+  { weekNumber: 13, contestantId: 's51-toka-devin', points: 43 },
+  { weekNumber: 13, contestantId: 's51-savu-eric', points: 48 },
+  { weekNumber: 13, contestantId: 's51-toka-jelly', points: 15 },
+  { weekNumber: 13, contestantId: 's51-toka-mike', points: 20 },
+  { weekNumber: 13, contestantId: 's51-savu-sharonda', points: 63 },
 ];
 
 export const draftPicks: Record<string, { contestantId: string; pickWeek: number }[]> = {
@@ -347,4 +351,7 @@ export const postMergePicks: Record<string, string | null> = {
   's51-player-marcella': 's51-toka-maggie', // Marcella — Maggie, counts from Week 8
 };
 
-export const currentWeek = 12;
+export const currentWeek = 13;
+
+// Season 51 champion: Ruben (980 pts after the Week 13 finale).
+export const WINNER_ID = '11111111-0000-0000-0000-000000000002';

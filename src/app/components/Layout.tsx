@@ -72,6 +72,7 @@ function LayoutFrame() {
   const { season } = useGame();
   const location = useLocation();
   const pagePath = pagePathFromLocation(location.pathname);
+  const activeSeason = seasons.find((item) => !item.archived);
 
   const isActive = (path: string) => {
     if (path === '/') return pagePath === '/';
@@ -144,7 +145,9 @@ function LayoutFrame() {
       {season.archived && (
         <div className="archive-banner bg-amber-50 border-b border-amber-200">
           <p className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-sm text-amber-900">
-            This is a read-only archive of {season.label}. Switch to Season 51 for the current league.
+            {activeSeason
+              ? `This is a read-only archive of ${season.label}. Switch to ${activeSeason.label} for the current league.`
+              : `${season.label} has ended. This is a read-only archive of the final results.`}
           </p>
         </div>
       )}
