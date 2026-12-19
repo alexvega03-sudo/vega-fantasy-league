@@ -395,3 +395,60 @@ select {
     transition: none;
   }
 }
+
+/* ── Season winner banner: subtle animated gold gradient + shimmer ── */
+.winner-banner {
+  position: relative;
+  overflow: hidden;
+  color: #2b1d00;
+  background: linear-gradient(120deg, #d4a017, #f3c94a, #ffe69a, #f3c94a, #d4a017);
+  background-size: 300% 300%;
+  animation: winner-gradient 9s ease-in-out infinite;
+}
+
+.winner-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: winner-shimmer 5s ease-in-out 1s infinite;
+}
+
+.winner-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes winner-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes winner-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  45%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winner-banner,
+  .winner-banner::after {
+    animation: none;
+  }
+}

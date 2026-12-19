@@ -1,13 +1,22 @@
+import { useRef, useState } from 'react';
 import { useGame } from '../context/GameContext';
+import { ConfettiBurst } from '../components/ConfettiBurst';
 import { LeaderDelight } from '../components/LeaderDelight';
 import { RankChange } from '../components/RankChange';
 import { Trophy, TrendingUp } from 'lucide-react';
 
 export function Leaderboard() {
   const { getLeaderboard, hasStarted, season, currentWeek, weeklyScores } = useGame();
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const [confettiRun, setConfettiRun] = useState(0);
   const leaderboard = getLeaderboard();
   const leader = leaderboard[0];
-  const leaderColor = leader?.familyMember.color ?? '#3b82f6';
+  const winner = season.winnerId
+    ? leaderboard.find((entry) => entry.familyMember.id === season.winnerId)
+    : undefined;
+  const featured = season.archived ? (winner ?? leader) : leader;
+  const celebrate = season.archived && winner !== undefined;
+  const leaderColor = featured?.familyMember.color ?? '#3b82f6';
   const previousWeek = [...new Set(weeklyScores.map((score) => score.weekNumber))]
     .filter((week) => week < currentWeek)
     .sort((a, b) => a - b)
@@ -41,8 +50,11 @@ export function Leaderboard() {
       ) : (
         <>
           <div
-            className="leader-banner relative rounded-xl p-6 text-white shadow-lg"
-            style={{ background: leaderColor }}
+            ref={bannerRef}
+            className={`leader-banner relative rounded-xl p-6 shadow-lg ${
+              celebrate ? 'winner-banner' : 'text-white'
+            }`}
+            style={celebrate ? undefined : { background: leaderColor }}
           >
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
@@ -52,18 +64,31 @@ export function Leaderboard() {
                     {season.archived ? 'Season Winner' : 'Current Leader'}
                   </span>
                 </div>
-                <h3 className="text-4xl font-bold truncate">{leader.familyMember.name}</h3>
-                <p className="text-2xl font-semibold mt-2">{leader.totalPoints} points</p>
+                <h3 className="text-4xl font-bold truncate">{featured.familyMember.name}</h3>
+                <p className="text-2xl font-semibold mt-2">{featured.totalPoints} points</p>
               </div>
               {season.archived ? (
-                <div className="size-20 bg-white/20 rounded-full flex items-center justify-center shrink-0">
-                  <Trophy className="size-12" />
-                </div>
+                celebrate ? (
+                  <button
+                    type="button"
+                    aria-label="Celebrate the winner"
+                    title="Celebrate!"
+                    onClick={() => setConfettiRun((n) => n + 1)}
+                    className="size-20 bg-white/40 rounded-full flex items-center justify-center shrink-0 cursor-pointer border-0 p-0 transition-transform hover:scale-105 active:scale-95"
+                  >
+                    <Trophy className="size-12" />
+                  </button>
+                ) : (
+                  <div className="size-20 bg-white/20 rounded-full flex items-center justify-center shrink-0">
+                    <Trophy className="size-12" />
+                  </div>
+                )
               ) : (
                 <LeaderDelight week={currentWeek} />
               )}
             </div>
           </div>
+          {celebrate && <ConfettiBurst originRef={bannerRef} trigger={confettiRun} />}
 
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
             <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
@@ -98,6 +123,12 @@ export function Leaderboard() {
                       <div className="flex-1 min-w-0">
                         <h4 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
                           {entry.familyMember.name}
+                          {season.archived && entry.familyMember.id === season.winnerId && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-semibold text-yellow-800">
+                              <Trophy className="size-3" />
+                              Winner
+                            </span>
+                          )}
                           <RankChange change={rankChange} />
                         </h4>
                       </div>
